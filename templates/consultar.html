@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Consultar Estado — MicroCréditos UNITEC{% endblock %}
+{% block body %}
+<div class="container" style="max-width:520px">
+  <h1 style="font-size:22px;font-weight:800;color:#1A2745;margin-bottom:6px">Consultar Estado</h1>
+  <p style="color:#5A6478;font-size:14px;margin-bottom:24px">
+    Ingresa tu número de identidad para ver el estado de tu solicitud.
+  </p>
+
+  <div class="card">
+    <form method="POST" style="display:flex;gap:10px">
+      <input type="text" name="id_sol" placeholder="0801-XXXX-XXXXX" required
+             value="{{ request.form.id_sol if request.form else '' }}"
+             style="flex:1">
+      <button type="submit" class="btn btn-primary">Buscar</button>
+    </form>
+  </div>
+
+  {% if resultado == "no_encontrado" %}
+  <div class="alert alert-error" style="margin-top:8px">
+    No se encontró ninguna solicitud con ese número de identidad.
+  </div>
+
+  {% elif resultado %}
+  <div class="card" style="margin-top:8px">
+    {% if resultado.res_final == 'Aprobado' %}
+      <div style="text-align:center;padding:16px 0 8px;font-size:44px">🎉</div>
+      <div style="text-align:center;font-size:20px;font-weight:800;color:#0F6E56;margin-bottom:4px">¡Felicidades!</div>
+      <div style="text-align:center;color:#5A6478;font-size:14px;margin-bottom:20px">Tu solicitud fue aprobada.</div>
+    {% elif resultado.res_final == 'Rechazado' %}
+      <div style="text-align:center;padding:16px 0 8px;font-size:44px">❌</div>
+      <div style="text-align:center;font-size:20px;font-weight:800;color:#A32D2D;margin-bottom:4px">Solicitud rechazada</div>
+      <div style="text-align:center;color:#5A6478;font-size:14px;margin-bottom:20px">Lamentablemente tu solicitud no fue aprobada en esta ocasión.</div>
+    {% else %}
+      <div style="text-align:center;padding:16px 0 8px;font-size:44px">⏳</div>
+      <div style="text-align:center;font-size:20px;font-weight:800;color:#185FA5;margin-bottom:4px">En revisión</div>
+      <div style="text-align:center;color:#5A6478;font-size:14px;margin-bottom:20px">El comité está evaluando tu solicitud. Vuelve a consultar pronto.</div>
+    {% endif %}
+
+    <div style="display:flex;flex-direction:column;gap:9px;font-size:14px;border-top:1px solid #e0e8f5;padding-top:16px">
+      <div style="display:flex;justify-content:space-between">
+        <span style="color:#5A6478">Nombre</span>
+        <strong>{{ resultado.nombre_sol }}</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between">
+        <span style="color:#5A6478">Monto solicitado</span>
+        <span style="font-family:Consolas,monospace">{{ resultado.monto_solicitado | lempiras }}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between">
+        <span style="color:#5A6478">Cuota mensual</span>
+        <span style="font-family:Consolas,monospace">{{ resultado.cuota_mensual | lempiras }}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between">
+        <span style="color:#5A6478">Fecha de solicitud</span>
+        <span>{{ resultado.fecha_registro }}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="color:#5A6478">Estado</span>
+        <span class="badge badge-{{ resultado.res_final | lower | replace(' ', '-') }}">{{ resultado.res_final }}</span>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

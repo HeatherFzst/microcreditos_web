@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}MicroCréditos UNITEC{% endblock %}</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1A2745;--blue:#0066CC;--blue2:#004499;
+  --teal:#0F6E56;--green:#1A8C4E;
+  --red:#CC2200;--amber:#CC7700;
+  --bg:#F4F6F9;--white:#fff;
+  --text:#1C2333;--text2:#5A6478;
+  --border:#D0D5E2;--radius:10px;
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* NAV */
+nav{background:var(--navy);padding:0 32px;display:flex;align-items:center;gap:24px;height:56px}
+nav .brand{color:#fff;font-weight:700;font-size:17px;text-decoration:none;display:flex;align-items:center;gap:10px}
+nav a{color:#aab8d4;text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;transition:.15s}
+nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+nav .spacer{flex:1}
+
+/* CONTENEDOR */
+.container{max-width:860px;margin:36px auto;padding:0 20px}
+.container-wide{max-width:1100px;margin:36px auto;padding:0 20px}
+
+/* CARD */
+.card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);padding:28px 32px;margin-bottom:20px}
+.card-header{font-size:18px;font-weight:700;color:var(--blue2);margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--border)}
+
+/* FORM */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group.full{grid-column:1/-1}
+label{font-size:13px;font-weight:600;color:var(--text2)}
+input,select{border:1px solid var(--border);border-radius:7px;padding:9px 13px;font-size:14px;color:var(--text);background:#f9fafb;transition:.15s;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(0,102,204,.1)}
+input[type=file]{padding:6px}
+
+/* BOTONES */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 22px;border-radius:8px;border:none;cursor:pointer;font-size:14px;font-weight:600;text-decoration:none;transition:.15s}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:var(--blue2)}
+.btn-success{background:var(--green);color:#fff}
+.btn-danger{background:var(--red);color:#fff}
+.btn-warning{background:var(--amber);color:#fff}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border)}.btn-ghost:hover{background:var(--bg)}
+.btn-sm{padding:6px 14px;font-size:13px}
+
+/* BADGES */
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.badge-revision{background:#EBF2FB;color:#185FA5}
+.badge-aprobado{background:#EBF9F1;color:#0F6E56}
+.badge-rechazado{background:#FBEAEA;color:#A32D2D}
+
+/* ALERTAS */
+.alert{padding:12px 16px;border-radius:8px;font-size:14px;margin-bottom:16px}
+.alert-error{background:#FBEAEA;color:#A32D2D;border:1px solid #F09595}
+.alert-ok{background:#EBF9F1;color:#0F6E56;border:1px solid #C0DD97}
+
+/* TABLA */
+table{width:100%;border-collapse:collapse}
+th{background:var(--bg);font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border)}
+td{padding:11px 14px;font-size:14px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f7f9fc}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.stat{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px}
+.stat-val{font-size:28px;font-weight:800;color:var(--navy)}
+.stat-lbl{font-size:12px;color:var(--text2);margin-top:2px}
+
+/* RESUMEN FINANCIERO */
+.resumen{background:#f0f6ff;border:1px solid #c5d9f5;border-radius:var(--radius);padding:18px 22px}
+.resumen-row{display:flex;justify-content:space-between;padding:5px 0;font-size:14px;border-bottom:1px solid #dde8f8}
+.resumen-row:last-child{border-bottom:none;font-weight:700;font-size:15px;color:var(--blue2);padding-top:10px}
+.resumen-row span:last-child{font-family:'Consolas',monospace;color:var(--navy)}
+
+/* PASO WIZARD */
+.pasos{display:flex;gap:0;margin-bottom:28px}
+.paso{flex:1;text-align:center;padding:10px;font-size:13px;font-weight:600;background:var(--border);color:var(--text2)}
+.paso.activo{background:var(--blue);color:#fff}
+.paso.done{background:var(--green);color:#fff}
+.paso:first-child{border-radius:8px 0 0 8px}
+.paso:last-child{border-radius:0 8px 8px 0}
+
+@media(max-width:620px){
+  .form-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+</style>
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+<nav>
+  <a href="{{ url_for('inicio') }}" class="brand">💳 MicroCréditos</a>
+  <a href="{{ url_for('solicitud') }}">Nueva Solicitud</a>
+  <a href="{{ url_for('consultar') }}">Consultar Estado</a>
+  <span class="spacer"></span>
+  {% if session.get('admin') %}
+    <a href="{{ url_for('admin_panel') }}" style="color:#7fc8ff">Panel Admin</a>
+    <a href="{{ url_for('admin_logout') }}" style="color:#ff9999">Salir</a>
+  {% endif %}
+</nav>
+{% block body %}{% endblock %}
+</body>
+</html>

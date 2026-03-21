@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Panel Admin — MicroCréditos{% endblock %}
+{% block body %}
+<div class="container-wide">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+    <h1 style="font-size:22px;font-weight:800;color:#1A2745">Panel de Administrador</h1>
+    <a href="{{ url_for('admin_logout') }}" class="btn btn-ghost btn-sm">Cerrar sesión</a>
+  </div>
+
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in msgs %}
+      <div class="alert alert-{{ cat }}" style="margin-bottom:16px">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <!-- Estadísticas -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-val">{{ totales.total or 0 }}</div>
+      <div class="stat-lbl">Total solicitudes</div>
+    </div>
+    <div class="stat" style="border-left:4px solid #185FA5">
+      <div class="stat-val" style="color:#185FA5">{{ totales.revision or 0 }}</div>
+      <div class="stat-lbl">En revisión</div>
+    </div>
+    <div class="stat" style="border-left:4px solid #0F6E56">
+      <div class="stat-val" style="color:#0F6E56">{{ totales.aprobado or 0 }}</div>
+      <div class="stat-lbl">Aprobadas</div>
+    </div>
+    <div class="stat" style="border-left:4px solid #CC2200">
+      <div class="stat-val" style="color:#CC2200">{{ totales.rechazado or 0 }}</div>
+      <div class="stat-lbl">Rechazadas</div>
+    </div>
+  </div>
+
+  <!-- Filtros y búsqueda -->
+  <div class="card" style="padding:16px 20px">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <div style="display:flex;gap:6px">
+        {% for f, lbl in [('todos','Todos'),('revision','En Revisión'),('aprobado','Aprobados'),('rechazado','Rechazados')] %}
+        <a href="{{ url_for('admin_panel', filtro=f) }}"
+           class="btn btn-sm {{ 'btn-primary' if filtro==f else 'btn-ghost' }}">{{ lbl }}</a>
+        {% endfor %}
+      </div>
+      <form method="GET" style="display:flex;gap:8px;margin-left:auto">
+        <input type="hidden" name="filtro" value="{{ filtro }}">
+        <input type="text" name="buscar" value="{{ buscar }}" placeholder="Buscar nombre o identidad…" style="width:240px">
+        <button type="submit" class="btn btn-ghost btn-sm">Buscar</button>
+        {% if buscar %}<a href="{{ url_for('admin_panel') }}" class="btn btn-ghost btn-sm">✕</a>{% endif %}
+      </form>
+    </div>
+  </div>
+
+  <!-- Tabla -->
+  <div class="card" style="padding:0;overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Solicitante</th>
+          <th>Identidad</th>
+          <th>Monto</th>
+          <th>Cuota/mes</th>
+          <th>Estado</th>
+          <th>Fecha</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in solicitudes %}
+        <tr>
+          <td><strong>{{ s.id }}</strong></td>
+          <td>{{ s.nombre_sol }}</td>
+          <td style="font-family:Consolas,monospace;font-size:13px">{{ s.id_sol }}</td>
+          <td style="font-family:Consolas,monospace">{{ s.monto_solicitado | lempiras }}</td>
+          <td style="font-family:Consolas,monospace">{{ s.cuota_mensual | lempiras }}</td>
+          <td>
+            <span class="badge badge-{{ s.res_final | lower | replace(' ', '-') }}">
+              {{ s.res_final }}
+            </span>
+          </td>
+          <td style="font-size:13px;color:#5A6478">{{ s.fecha_registro }}</td>
+          <td>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <a href="{{ url_for('admin_detalle', id=s.id) }}" class="btn btn-ghost btn-sm">Ver</a>
+              {% if s.res_final != 'Aprobado' %}
+              <form method="POST" action="{{ url_for('admin_estado') }}" style="display:inline">
+                <input type="hidden" name="id" value="{{ s.id }}">
+                <input type="hidden" name="estado" value="Aprobado">
+                <button class="btn btn-success btn-sm">✔</button>
+              </form>
+              {% endif %}
+              {% if s.res_final != 'Rechazado' %}
+              <form method="POST" action="{{ url_for('admin_estado') }}" style="display:inline">
+                <input type="hidden" name="id" value="{{ s.id }}">
+                <input type="hidden" name="estado" value="Rechazado">
+                <button class="btn btn-danger btn-sm">✘</button>
+              </form>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" style="text-align:center;color:#5A6478;padding:30px">No hay solicitudes que mostrar.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+{% endblock %}

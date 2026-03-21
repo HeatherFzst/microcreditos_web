@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Inicio — MicroCréditos UNITEC{% endblock %}
+{% block body %}
+<div class="container" style="text-align:center;padding-top:60px">
+  <div style="font-size:52px;margin-bottom:16px">💳</div>
+  <h1 style="font-size:30px;color:#1A2745;margin-bottom:10px">Sistema de Microcréditos</h1>
+  <p style="font-size:16px;color:#5A6478;margin-bottom:40px">
+    Emprendedores jóvenes entre 18 y 35 años · UNITEC Sección 210
+  </p>
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+    <a href="{{ url_for('solicitud') }}" class="btn btn-primary" style="padding:14px 32px;font-size:16px">
+      ➕ Solicitar microcrédito
+    </a>
+    <a href="{{ url_for('consultar') }}" class="btn btn-ghost" style="padding:14px 32px;font-size:16px">
+      🔍 Consultar mi estado
+    </a>
+  </div>
+  <div style="margin-top:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:600px;margin-left:auto;margin-right:auto">
+    <div class="card" style="padding:20px;text-align:center">
+      <div style="font-size:26px">📋</div>
+      <div style="font-weight:700;margin:8px 0 4px">Llena tu solicitud</div>
+      <div style="font-size:13px;color:#5A6478">Formulario completo en línea</div>
+    </div>
+    <div class="card" style="padding:20px;text-align:center">
+      <div style="font-size:26px">⏳</div>
+      <div style="font-weight:700;margin:8px 0 4px">En revisión</div>
+      <div style="font-size:13px;color:#5A6478">El comité evalúa tu perfil</div>
+    </div>
+    <div class="card" style="padding:20px;text-align:center">
+      <div style="font-size:26px">✅</div>
+      <div style="font-weight:700;margin:8px 0 4px">Resultado</div>
+      <div style="font-size:13px;color:#5A6478">Consulta tu estado al instante</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

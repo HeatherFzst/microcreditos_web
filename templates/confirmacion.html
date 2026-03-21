@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Solicitud Enviada — MicroCréditos UNITEC{% endblock %}
+{% block body %}
+<div class="container" style="text-align:center;padding-top:50px">
+  <div style="font-size:56px;margin-bottom:16px">✅</div>
+  <h1 style="font-size:26px;font-weight:800;color:#1A2745;margin-bottom:10px">¡Solicitud registrada con éxito!</h1>
+  <p style="font-size:15px;color:#5A6478;margin-bottom:30px">
+    Tu solicitud fue recibida y está siendo revisada por el comité.
+  </p>
+
+  <div class="card" style="max-width:440px;margin:0 auto 28px;text-align:left">
+    <div class="card-header">Comprobante #{{ s.id }}</div>
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+      <div style="display:flex;justify-content:space-between">
+        <span style="color:#5A6478">Solicitante</span>
+        <strong>{{ s.nombre_sol }}</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between">
+        <span style="color:#5A6478">No. Identidad</span>
+        <span style="font-family:Consolas,monospace">{{ s.id_sol }}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between">
+        <span style="color:#5A6478">Estado actual</span>
+        <span class="badge badge-{{ s.res_final | lower | replace(' ', '-') }}">{{ s.res_final }}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between">
+        <span style="color:#5A6478">Registrado</span>
+        <span>{{ s.fecha_registro }}</span>
+      </div>
+    </div>
+  </div>
+
+  <p style="font-size:14px;color:#5A6478;margin-bottom:20px">
+    Guarda tu <strong>número de identidad</strong> para consultar el estado de tu solicitud en cualquier momento.
+  </p>
+
+  <div style="display:flex;gap:12px;justify-content:center">
+    <a href="{{ url_for('consultar') }}" class="btn btn-primary">🔍 Consultar mi estado</a>
+    <a href="{{ url_for('solicitud') }}" class="btn btn-ghost">Nueva solicitud</a>
+  </div>
+</div>
+{% endblock %}
