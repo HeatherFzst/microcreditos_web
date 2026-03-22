@@ -93,7 +93,6 @@
     <div class="card">
       <div class="card-header">✍️ Firma y Resolución</div>
       {% for lbl, val in [
-        ('Firma electrónica', s.firma),
         ('Estado', s.res_final),
         ('Fecha registro', s.fecha_registro),
       ] %}
@@ -102,6 +101,14 @@
         <span style="font-family:Consolas,monospace;font-size:13px">{{ val }}</span>
       </div>
       {% endfor %}
+      {% if s.firma %}
+      <div style="display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px solid #f0f0f0">
+        <span style="color:#5A6478">Doc. firmado</span>
+        <a href="/static/uploads/{{ s.firma }}" target="_blank" style="color:#0066CC;font-size:13px;font-family:Consolas,monospace">
+          📷 Ver documento firmado
+        </a>
+      </div>
+      {% endif %}
     </div>
 
   </div>
