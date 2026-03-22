@@ -1,4 +1,7 @@
-Flask==3.0.0
-Werkzeug==3.0.1
+flask==3.1.0
 gunicorn==21.2.0
+<<<<<<< HEAD:Requirements.txt
+reportlab==4.2.5
+=======
 # cambio para reiniciar
+>>>>>>> c11999cef0574a5e08da6c388253096e4661e9cd:requirements.txt
