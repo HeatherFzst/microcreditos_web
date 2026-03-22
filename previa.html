@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Paso Final — Firma del Contrato{% endblock %}
+{% block extra_head %}
+<style>
+.paso-activo{background:var(--blue);color:#fff}
+.paso-done{background:var(--green);color:#fff}
+.paso-off{background:var(--border);color:var(--text2)}
+.upload-box{border:2px dashed var(--border);border-radius:12px;padding:28px;text-align:center;cursor:pointer;transition:.2s;background:#fafbff}
+.upload-box:hover{border-color:var(--blue);background:#f0f5ff}
+.upload-box.tiene-archivo{border-color:var(--green);background:#f0faf4}
+</style>
+{% endblock %}
+{% block body %}
+<div class="container" style="max-width:700px">
+
+  <!-- Barra de pasos -->
+  <div class="pasos" style="margin-bottom:24px">
+    <div class="paso paso-done">1. Datos ✓</div>
+    <div class="paso paso-done">2. Préstamo ✓</div>
+    <div class="paso paso-done">3. Aval ✓</div>
+    <div class="paso paso-activo">4. Firma</div>
+  </div>
+
+  <h1 style="font-size:22px;font-weight:800;color:#1A2745;margin-bottom:6px">Paso Final: Firma del Contrato</h1>
+  <p style="color:#5A6478;font-size:14px;margin-bottom:24px">
+    Sigue los 3 pasos para completar tu solicitud.
+  </p>
+
+  <!-- Instrucciones visuales -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:28px">
+    <div class="card" style="padding:18px;text-align:center">
+      <div style="font-size:32px;margin-bottom:8px">📄</div>
+      <div style="font-weight:700;font-size:14px;margin-bottom:4px">Paso 1</div>
+      <div style="font-size:13px;color:#5A6478">Descarga e imprime el contrato</div>
+    </div>
+    <div class="card" style="padding:18px;text-align:center">
+      <div style="font-size:32px;margin-bottom:8px">✍️</div>
+      <div style="font-weight:700;font-size:14px;margin-bottom:4px">Paso 2</div>
+      <div style="font-size:13px;color:#5A6478">Firma tú y el aval en el papel</div>
+    </div>
+    <div class="card" style="padding:18px;text-align:center">
+      <div style="font-size:32px;margin-bottom:8px">📷</div>
+      <div style="font-weight:700;font-size:14px;margin-bottom:4px">Paso 3</div>
+      <div style="font-size:13px;color:#5A6478">Toma foto y súbela abajo</div>
+    </div>
+  </div>
+
+  <!-- Resumen del préstamo -->
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-header">Resumen de tu solicitud</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px">
+      <div style="color:#5A6478">Solicitante</div><div><strong>{{ datos.nombre_sol }}</strong></div>
+      <div style="color:#5A6478">Monto</div><div><strong>{{ datos.monto_solicitado | lempiras }}</strong></div>
+      <div style="color:#5A6478">Cuota mensual</div><div><strong>{{ datos.cuota_mensual | lempiras }}</strong></div>
+      <div style="color:#5A6478">Plazo</div><div><strong>{{ datos.meses_plazo }} meses</strong></div>
+      <div style="color:#5A6478">Aval</div><div><strong>{{ datos.nombre_aval }}</strong></div>
+    </div>
+  </div>
+
+  <!-- Botón descarga PDF -->
+  <div class="card" style="text-align:center;padding:24px;margin-bottom:20px;background:#f0f5ff;border:2px solid #c5d9f5">
+    <div style="font-size:36px;margin-bottom:10px">📋</div>
+    <div style="font-weight:700;font-size:16px;margin-bottom:6px;color:#1A2745">Descarga tu contrato</div>
+    <div style="font-size:13px;color:#5A6478;margin-bottom:16px">
+      El PDF incluye todos los datos del préstamo y los espacios para firmar.
+    </div>
+    <a href="{{ url_for('descargar_contrato') }}" target="_blank"
+       class="btn btn-primary" style="padding:12px 28px;font-size:15px">
+      ⬇️ Descargar Contrato PDF
+    </a>
+  </div>
+
+  <!-- Subir foto del documento firmado -->
+  <div class="card">
+    <div class="card-header">📷 Subir foto del contrato firmado</div>
+    <p style="font-size:14px;color:#5A6478;margin-bottom:16px;line-height:1.6">
+      Una vez que tú y el aval hayan firmado el documento impreso,
+      tomen una foto clara donde se vean <strong>ambas firmas</strong> y súbanla aquí.
+    </p>
+
+    {% if error_firma %}
+    <div class="alert alert-error" style="margin-bottom:16px">{{ error_firma }}</div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('enviar_final') }}" enctype="multipart/form-data">
+
+      <!-- Fotos DNI (opcionales en este paso, ya están en sesión) -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px">
+        <div class="form-group">
+          <label>Foto DNI Solicitante <span style="color:#5A6478;font-weight:400">(JPG/PNG/PDF)</span></label>
+          <input type="file" name="foto_dni_sol" accept=".jpg,.jpeg,.png,.pdf">
+        </div>
+        <div class="form-group">
+          <label>Foto DNI Aval <span style="color:#5A6478;font-weight:400">(JPG/PNG/PDF)</span></label>
+          <input type="file" name="foto_dni_aval" accept=".jpg,.jpeg,.png,.pdf">
+        </div>
+      </div>
+
+      <!-- Foto documento firmado - OBLIGATORIO -->
+      <div class="form-group" style="margin-bottom:20px">
+        <label style="font-size:14px;font-weight:700;color:#CC2200">
+          📷 Foto del contrato firmado * (OBLIGATORIO)
+        </label>
+        <div class="upload-box" id="upload-box"
+             onclick="document.getElementById('foto_doc').click()">
+          <div style="font-size:36px;margin-bottom:8px" id="upload-icon">📷</div>
+          <div style="font-weight:700;font-size:14px" id="upload-txt">
+            Toca aquí para subir la foto
+          </div>
+          <div style="font-size:12px;color:#5A6478;margin-top:4px">
+            JPG, PNG o PDF — máx 10MB
+          </div>
+        </div>
+        <input type="file" id="foto_doc" name="foto_doc_firmado"
+               accept=".jpg,.jpeg,.png,.pdf" required
+               style="display:none"
+               onchange="mostrarArchivo(this)">
+      </div>
+
+      <div style="display:flex;gap:12px;justify-content:flex-end">
+        <a href="{{ url_for('solicitud') }}" class="btn btn-ghost">Volver al formulario</a>
+        <button type="submit" class="btn btn-success" style="padding:12px 28px;font-size:15px">
+          ✅ Enviar Solicitud
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function mostrarArchivo(input) {
+  const box  = document.getElementById('upload-box');
+  const icon = document.getElementById('upload-icon');
+  const txt  = document.getElementById('upload-txt');
+  if (input.files && input.files[0]) {
+    box.classList.add('tiene-archivo');
+    icon.textContent = '✅';
+    txt.textContent  = input.files[0].name;
+  }
+}
+</script>
+{% endblock %}
