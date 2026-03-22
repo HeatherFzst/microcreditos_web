@@ -49,10 +49,6 @@
           <label>Dirección de residencia *</label>
           <input type="text" name="direccion_sol" value="{{ datos.direccion_sol if datos else '' }}" placeholder="Col. Las Colinas, Blq. 5 Casa 12, SPS" required>
         </div>
-        <div class="form-group full">
-          <label>Foto del DNI * <span style="font-weight:400;color:#5A6478">(JPG, PNG o PDF)</span></label>
-          <input type="file" name="foto_dni_sol" accept=".jpg,.jpeg,.png,.pdf">
-        </div>
       </div>
     </div>
 
@@ -109,10 +105,6 @@
         <div class="form-group full">
           <label>Dirección del aval *</label>
           <input type="text" name="direccion_aval" value="{{ datos.direccion_aval if datos else '' }}" placeholder="Dirección del garante" required>
-        </div>
-        <div class="form-group full">
-          <label>Foto DNI del aval * <span style="font-weight:400;color:#5A6478">(JPG, PNG o PDF)</span></label>
-          <input type="file" name="foto_dni_aval" accept=".jpg,.jpeg,.png,.pdf">
         </div>
       </div>
     </div>
