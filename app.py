@@ -388,19 +388,8 @@ def admin_estado():
 # ══════════════════════════════════════════════════════════════════
 #  ARRANQUE
 # ══════════════════════════════════════════════════════════════════
+import os
+init_db()
 if __name__ == "__main__":
-    init_db()
-    print("\n" + "="*60)
-    print("  SISTEMA DE MICROCRÉDITOS — UNITEC")
-    print("="*60)
-    print("  Servidor corriendo en: http://127.0.0.1:5000")
-    print("  Para que tu amigo acceda usa tu IP local:")
-    print("  Busca tu IP con: ipconfig (Windows) / ifconfig (Mac/Linux)")
-    print("  Ejemplo: http://192.168.1.X:5000/solicitud")
-    print("-"*60)
-    print("  Panel admin: http://127.0.0.1:5000/admin")
-    print(f"  Usuario: {ADMIN_USER}  |  Contraseña: {ADMIN_PASS}")
-    print("="*60 + "\n")
-    import os
-port = int(os.environ.get("PORT", 5000))
-app.run(debug=False, host="0.0.0.0", port=port)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(debug=False, host="0.0.0.0", port=port)
