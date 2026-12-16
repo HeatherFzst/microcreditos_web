@@ -25,8 +25,11 @@ Python, Flask, SQLite, plantillas Jinja2, ReportLab (PDF) y Gunicorn para despli
 
 ```
 pip install -r requirements.txt
+cp .env.example .env    # y pon tus valores en .env
 python app.py
 ```
+
+La clave de sesión y el usuario y la contraseña del administrador se leen de variables de entorno (`SECRET_KEY`, `ADMIN_USER`, `ADMIN_PASS`), nunca del código. En local puedes exportarlas en la terminal o, si instalas `python-dotenv`, ponerlas en un archivo `.env`. En la nube (Railway u otro), defínelas en las variables del servicio. Si `ADMIN_PASS` no está definida, el panel de administrador queda cerrado.
 
 Luego abre http://localhost:5000. La base de datos se crea sola al arrancar.
 

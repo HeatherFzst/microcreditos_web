@@ -20,7 +20,14 @@ from flask import (Flask, render_template, request, redirect,
                    url_for, session, flash, jsonify, send_file)
 from datetime import date, datetime
 from werkzeug.utils import secure_filename
-import sqlite3, os, shutil, io
+import sqlite3, os, shutil, io, hmac, secrets
+
+# Carga un archivo .env si python-dotenv está instalado (opcional)
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
@@ -32,7 +39,9 @@ from reportlab.lib.enums import TA_CENTER, TA_LEFT
 
 # ── Configuración ─────────────────────────────────────────────────
 app = Flask(__name__)
-app.secret_key = "unitec_microcreditos_2026_s210"   # clave para sesiones
+# La clave de sesión viene de la variable de entorno SECRET_KEY.
+# Si no existe, se genera una al azar (las sesiones se pierden al reiniciar).
+app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 
 BASE_DIR    = os.path.dirname(os.path.abspath(__file__))
 DB_PATH     = os.path.join(BASE_DIR, "microcreditos.db")
@@ -42,8 +51,10 @@ os.makedirs(UPLOADS_DIR, exist_ok=True)
 EXTENSIONES_OK = {"jpg", "jpeg", "png", "pdf"}
 
 # ── Credenciales del administrador (TÚ) ───────────────────────────
-ADMIN_USER = "admin"
-ADMIN_PASS = "unitec2026"          # ← cámbiala antes de usar
+# Vienen de las variables de entorno ADMIN_USER y ADMIN_PASS (ver .env.example).
+# Si ADMIN_PASS no está definida, el panel de administrador queda cerrado.
+ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
+ADMIN_PASS = os.environ.get("ADMIN_PASS", "")
 
 # ── Constantes del préstamo ────────────────────────────────────────
 EDAD_MIN, EDAD_MAX   = 18, 35
@@ -529,8 +540,11 @@ def api_calcular():
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
     if request.method == "POST":
-        if (request.form.get("usuario") == ADMIN_USER and
-                request.form.get("password") == ADMIN_PASS):
+        usuario  = request.form.get("usuario", "")
+        password = request.form.get("password", "")
+        if (ADMIN_PASS and
+                hmac.compare_digest(usuario, ADMIN_USER) and
+                hmac.compare_digest(password, ADMIN_PASS)):
             session["admin"] = True
             return redirect(url_for("admin_panel"))
         flash("Usuario o contraseña incorrectos.", "error")
