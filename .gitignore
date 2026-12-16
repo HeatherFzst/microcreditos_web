@@ -1,0 +1,10 @@
+# Secretos
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Datos locales (se crean solos al arrancar)
+microcreditos.db
+static/uploads/
